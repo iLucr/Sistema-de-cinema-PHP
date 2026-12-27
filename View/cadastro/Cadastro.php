@@ -83,7 +83,7 @@
 
                         <div class="form-group ml-md-4">
                             <div class="icon"><i class="fas fa-globe-americas"></i></span></div>
-                            <input type="number" class="form-control" placeholder="Senha" name="senha">
+                            <input type="password" class="form-control" placeholder="Senha" name="senha">
                         </div>
                     </div>
                     <div class="d-md-flex">

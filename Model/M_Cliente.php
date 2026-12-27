@@ -1,11 +1,6 @@
 <?php
 
-/* 
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-include 'conexao.php';
+require_once __DIR__ . '/conexao.php';
 
 class M_Cliente{
    
@@ -162,33 +157,60 @@ function setSenha($senha) {
     $this->senha = $senha;
 }
 
-function login($login, $senha) {
-        $sql = "Select * from tb_cliente where cli_login = '$login' and cli_senha = '$senha'";       
+/**
+     * Busca o cliente pelo login e confere a senha com password_verify.
+     * Retorna os dados do cliente (sem a senha) ou null se o login falhar.
+     */
+    function login($login, $senha) {
         $Conexao = new Conexao();
-        $Conexao->conectar();        
-        $this->result = $Conexao->PesquisarSQL($sql);
+        $Conexao->conectar();
+        $result = $Conexao->executar(
+            "SELECT cli_id, cli_nome, cli_img, cli_senha FROM tb_cliente WHERE cli_login = ? LIMIT 1",
+            [$login]
+        );
+        $cliente = $result->fetch_assoc();
         $Conexao->desconectar();
-        return $this->result;   
-    }
-    function foto($id){
-        $sql = "Select cli_img from tb_cliente where cli_login = '$id' ";
-        $Conexao = new Conexao();
-        $Conexao->conectar();        
-        $this->result = $Conexao->PesquisarSQL($sql);
-        $Conexao->desconectar();
-        return $this->result;  
-        
-    }
-            function cadastro($nome,$sobrenome,$nascimenro,$telefone,
-                    $estado,$cidade,$bairro,$logradouro,$lognome,$cpf,$login,$senha,$numero,$img) {
-        $sql = "INSERT INTO `tb_cliente`( `cli_nome`, `cli_sobrenome`, `cli_login`, `cli_senha`, `cli_cpf`, "
-                . "`cli_telefone`, `cli_estado`, `cli_cidade`, `cli_bairro`, `cli_logradouro`, `cli_nomelogra`, "
-                . "`cli_numero`, cli_img, cli_status) VALUES ('$nome','$sobrenome','$login','$senha','$cpf',"
-                . "'$telefone','$estado','$cidade','$bairro','$logradouro','$lognome','$numero','$img', '1')";
-        $Conexao = new Conexao();
-        $Conexao->conectar();    
-        $Conexao->executarSQL($sql);
-        $Conexao->desconectar();
+
+        if (!$cliente || !password_verify($senha, $cliente['cli_senha'])) {
+            return null;
         }
+        unset($cliente['cli_senha']);
+        return $cliente;
+    }
+
+    function foto($login) {
+        $Conexao = new Conexao();
+        $Conexao->conectar();
+        $result = $Conexao->executar("SELECT cli_img FROM tb_cliente WHERE cli_login = ?", [$login]);
+        $Conexao->desconectar();
+        return $result;
+    }
+
+    function loginExiste($login) {
+        $Conexao = new Conexao();
+        $Conexao->conectar();
+        $result = $Conexao->executar("SELECT 1 FROM tb_cliente WHERE cli_login = ? LIMIT 1", [$login]);
+        $existe = $result->num_rows > 0;
+        $Conexao->desconectar();
+        return $existe;
+    }
+
+    /**
+     * Cadastra o cliente. A senha é salva como hash (password_hash), nunca em texto puro.
+     */
+    function cadastro($nome, $sobrenome, $nascimento, $telefone,
+            $estado, $cidade, $bairro, $logradouro, $lognome, $cpf, $login, $senha, $numero, $img) {
+        $sql = "INSERT INTO tb_cliente (cli_nome, cli_sobrenome, cli_login, cli_senha, cli_cpf,
+                    cli_telefone, cli_estado, cli_cidade, cli_bairro, cli_logradouro, cli_nomelogra,
+                    cli_numero, cli_img, cli_status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '1')";
+        $Conexao = new Conexao();
+        $Conexao->conectar();
+        $Conexao->executar($sql, [
+            $nome, $sobrenome, $login, password_hash($senha, PASSWORD_DEFAULT), $cpf,
+            $telefone, $estado, $cidade, $bairro, $logradouro, $lognome, $numero, $img,
+        ]);
+        $Conexao->desconectar();
+    }
 
 }

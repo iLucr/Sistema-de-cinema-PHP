@@ -1,96 +1,55 @@
 <?php
-
-include '../Model/M_Cliente.php';
+require_once __DIR__ . '/../Model/M_Cliente.php';
 session_start();
-$cliente = new M_Cliente("", "", "", "", "", "", "", "", "", "", "", "", "", "","");
 
-if ($_POST['firstname'] != null
-&& $_POST['lastname'] != null
-&& $_POST['nascimento'] != null
-&& $_POST['phone'] != null
-&& $_POST['estado'] != null
-&& $_POST['cidade'] != null
-&& $_POST['bairro'] != null
-&& $_POST['log'] != null
-&& $_POST['lognome'] != null
-&& $_POST['cpf'] != null
-&& $_POST['login'] != null
-&& $_POST['senha'] != null
-&& $_POST['numero'] != null
-) {
-
-    if ($_FILES["fileToUpload"]["name"] != null) {
-        
-    
-$target_dir = "../perfisUsuarios/";
-$extensao = pathinfo($_FILES["fileToUpload"]["name"]);
-$extensao = ".".$extensao['extension'];
-$imagem = time().uniqid(md5("")).$extensao;
-$target_file = $target_dir . basename($imagem);
-$uploadOk = 1;
-$imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
-
-
-// Check file size
-if ($_FILES["fileToUpload"]["size"] > 500000) {
-// echo "Sorry, your file is too large.";
-$uploadOk = 0;
-}
-// Allow certain file formats
-if($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg"
-&& $imageFileType != "gif" ) {
-echo "Sorry, only JPG, JPEG, PNG & GIF files are allowed.";
-$uploadOk = 0;
-}
-// Verifica se deu algum erro
-if ($uploadOk == 0) {
-echo "Sorry, your file was not uploaded.";
-// Se tudo estiver ok, ele tenta fazer o upload
-} else {
-if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $target_file)) {
-//echo $imagem;
-} else {
-echo "Sorry, there was an error uploading your file.";
+function voltarComAviso($mensagem, $destino)
+{
+    $mensagem = json_encode($mensagem, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+    $destino  = json_encode($destino);
+    echo "<script>alert($mensagem); location.href = $destino;</script>";
+    exit;
 }
 
-}
-    }else{
-        $imagem = "usuariosemfoto.jpg";
+$campos = ['firstname', 'lastname', 'nascimento', 'phone', 'estado', 'cidade', 'bairro',
+           'log', 'lognome', 'cpf', 'login', 'senha', 'numero'];
+$dados = [];
+foreach ($campos as $campo) {
+    $dados[$campo] = trim($_POST[$campo] ?? '');
+    if ($dados[$campo] === '') {
+        voltarComAviso('Preencha todos os campos.', '../View/Cadastrar.php');
     }
-$cliente->setImg($imagem);
-$cliente->setNome($_POST['firstname']);
-$cliente->setSobrenome($_POST['lastname']);
-$cliente->setNasc($_POST['nascimento']);
-$cliente->setTelefone($_POST['phone']);
-$cliente->setEstado($_POST['estado']);
-$cliente->setCidade($_POST['cidade']);
-$cliente->setBairro($_POST['bairro']);
-$cliente->setLogradouro($_POST['log']);
-$cliente->setNomelogra($_POST['lognome']);
-$cliente->setCpf($_POST['cpf']);
-$cliente->setLogin($_POST['login']);
-$cliente->setSenha($_POST['senha']);
-$cliente->setNumero($_POST['numero']);
-
-
-$cliente->cadastro($cliente->getNome(), $cliente->getSobrenome(), $cliente->getNasc(), $cliente->getTelefone(), $cliente->getEstado(), $cliente->getCidade(), 
-        $cliente->getBairro(), $cliente->getLogradouro(), $cliente->getNomelogra(), $cliente->getCpf(), $cliente->getLogin(), $cliente->getSenha(), $cliente->getNumero(), $cliente->getImg())
-
-
-?>
-<script type="text/javascript">
-    alert("Cadastrado com Sucesso!");
-        location.href = '../View/index.php';
-</script>
-<?php
-}else{
-    ?>
-    <script type="text/javascript">
-        alert("A Campoos Vazios!");
-        location.href = '../View/Cadastrar.php';
-    </script>
-    <?php
-
 }
-?>
 
+$cliente = new M_Cliente('', '', '', '', '', '', '', '', '', '', '', '', '', '', '');
+
+if ($cliente->loginExiste($dados['login'])) {
+    voltarComAviso('Este e-mail já está cadastrado.', '../View/Cadastrar.php');
+}
+
+// Foto de perfil (opcional): até 500 KB, só imagens de verdade
+$imagem = 'usuariosemfoto.jpg';
+if (!empty($_FILES['fileToUpload']['name'])) {
+    $arquivo   = $_FILES['fileToUpload'];
+    $permitidas = ['jpg', 'jpeg', 'png', 'gif'];
+    $extensao  = strtolower(pathinfo($arquivo['name'], PATHINFO_EXTENSION));
+
+    if ($arquivo['error'] !== UPLOAD_ERR_OK
+        || $arquivo['size'] > 500000
+        || !in_array($extensao, $permitidas, true)
+        || @getimagesize($arquivo['tmp_name']) === false) {
+        voltarComAviso('A foto precisa ser JPG, PNG ou GIF de até 500 KB.', '../View/Cadastrar.php');
+    }
+
+    $imagem = bin2hex(random_bytes(16)) . '.' . $extensao;
+    if (!move_uploaded_file($arquivo['tmp_name'], __DIR__ . '/../perfisUsuarios/' . $imagem)) {
+        voltarComAviso('Não foi possível salvar a foto.', '../View/Cadastrar.php');
+    }
+}
+
+$cliente->cadastro(
+    $dados['firstname'], $dados['lastname'], $dados['nascimento'], $dados['phone'],
+    $dados['estado'], $dados['cidade'], $dados['bairro'], $dados['log'], $dados['lognome'],
+    $dados['cpf'], $dados['login'], $dados['senha'], $dados['numero'], $imagem
+);
+
+voltarComAviso('Cadastrado com sucesso!', '../View/index.php');

@@ -18,7 +18,7 @@
 		    					<input type="text" class="form-control" placeholder="Email" name="Email">
 		    				</div>
 		    				<div class="form-group ml-md-4">
-                                                        <input type="text" class="form-control" placeholder="Senha" name="Senha">
+                                                        <input type="password" class="form-control" placeholder="Senha" name="Senha">
 		    				</div>
 	    				</div>
 	    				<!--<div class="d-md-flex">

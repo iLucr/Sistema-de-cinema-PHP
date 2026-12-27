@@ -16,11 +16,11 @@
 												$cli_img = "fotonaologado.png";
 											if (isset($_SESSION['cli'])) {
 												if (isset($_SESSION['img'])) {
-													$cli_img = $_SESSION['img'];
+													$cli_img = htmlspecialchars(basename($_SESSION["img"]), ENT_QUOTES, "UTF-8");
 											} 
-												echo "<li class='nav-item cart' ><a href='cart.html' class='nav-link perfil' data-toggle='modal' data-target='#Modallogado'><img id='perfil' src='../perfisUsuarios/".$cli_img."' alt=''>";
+												echo "<li class='nav-item cart' ><a href='cart.html' class='nav-link perfil' data-toggle='modal' data-target='#Modallogado'><img id='perfil' src='../../perfisUsuarios/".$cli_img."' alt=''>";
 											}else {
-												echo "<li class='nav-item cart' ><a href='cart.html' class='nav-link perfil' data-toggle='modal' data-target='#myModal'><img id='perfil' src='../perfisUsuarios/".$cli_img."' alt=''>";
+												echo "<li class='nav-item cart' ><a href='cart.html' class='nav-link perfil' data-toggle='modal' data-target='#myModal'><img id='perfil' src='../../perfisUsuarios/".$cli_img."' alt=''>";
 											} 
 											
 											

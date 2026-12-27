@@ -32,7 +32,7 @@ CREATE TABLE `tb_cliente` (
   `cli_id` int(11) NOT NULL,
   `cli_nome` varchar(45) DEFAULT NULL,
   `cli_login` varchar(45) DEFAULT NULL,
-  `cli_senha` varchar(45) DEFAULT NULL,
+  `cli_senha` varchar(255) DEFAULT NULL,
   `cli_cpf` varchar(45) DEFAULT NULL,
   `cli_telefone` varchar(45) DEFAULT NULL,
   `cli_estado` varchar(45) DEFAULT NULL,
@@ -44,21 +44,14 @@ CREATE TABLE `tb_cliente` (
   `cli_img` varchar(250) DEFAULT NULL,
   `cli_sobrenome` varchar(250) NOT NULL,
   `cli_status` varchar(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Extraindo dados da tabela `tb_cliente`
 --
 
 INSERT INTO `tb_cliente` (`cli_id`, `cli_nome`, `cli_login`, `cli_senha`, `cli_cpf`, `cli_telefone`, `cli_estado`, `cli_cidade`, `cli_bairro`, `cli_logradouro`, `cli_nomelogra`, `cli_numero`, `cli_img`, `cli_sobrenome`, `cli_status`) VALUES
-(1, 'TestNome', 'TestUser', 'TestSenha', 'TestCpf', 'TestTelefone', 'TestEstado', 'TestCidade', 'TestBairro', 'TestLogradouro', 'TestNomeLogra', 'TestNumero', NULL, '', ''),
-(2, 'segseg', 'segwserg', '', '', '', '', '', '', '', '', '', NULL, '', ''),
-(3, 'lala', 'lala@gmail', '12345', '55555555555', '88888888', 'CE', 'Alagoas', 'CaiÃ§ara', 'rua', 'Do GÃ¡s', '1414', '1553683987d41d8cd98f00b204e9800998ecf8427e5c9b5613bd6ef.jpeg', 'lolo', ''),
-(7, 'dfv', 'dfvd@cdd', 'fgbndfgb', 'dfvdfv', 'dfvdf', 'vfvdfv', 'dfvdfv', 'dfvdfv', 'dfvdfv', 'dfvdfv', 'dfvdf', 'usuariosemfoto.jpg', 'dff', '0'),
-(8, 'rrrr', 'opp@gmail', '123', '55555555555', '33333333333', 'hj,vjh,', 'bh,,', 'cvh,c,', 'cv,c,', 'cvh,h', '535', 'usuariosemfoto.jpg', 'rrrrr', '1'),
-(10, 'hhhhhhh', 'ogg@gmail', '123', 'dfvdfv', 'dfvdf', 'CE', 'dfvdfv', 'dfvdfv', 'dfvdfv', 'Do GÃ¡s', '1414', '1553687397d41d8cd98f00b204e9800998ecf8427e5c9b63656be1c.jpg', 'dff', '1'),
-(11, 'lala', 'jessica@gmail', '123', 'dfvdfv', 'dfvdf', 'vfvdfv', 'dfvdfv', 'dfvdfv', 'dfvdfv', 'dfvdfv', 'dfvdf', 'usuariosemfoto.jpg', 'lolo', '1'),
-(12, 'Wenica', 'Wenica@sousa', '123', '2589', '90906666666', 'CE', 'Crato', 'Padre CÃ­cero', 'rua', 'Do GÃ¡s', '1414', '1553690482d41d8cd98f00b204e9800998ecf8427e5c9b6f7281375.jpg', 'AraÃºjo', '1');
+(1, 'Usuário', 'demo@cinema.com', '$2y$10$IXI3muVPwd4FGC5aHZB6m.SIDGW4rqdeXnjoGWXB3tY4cddIy5UeW', '000.000.000-00', '(85) 90000-0000', 'CE', 'Fortaleza', 'Centro', 'Rua', 'Exemplo', '100', 'usuariosemfoto.jpg', 'Demo', '1');
 
 -- --------------------------------------------------------
 
@@ -73,7 +66,7 @@ CREATE TABLE `tb_filme` (
   `fil_categoria` varchar(45) DEFAULT NULL,
   `fil_sinopse` varchar(45) DEFAULT NULL,
   `fil_cartaz` tinyint(4) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Extraindo dados da tabela `tb_filme`
@@ -95,7 +88,7 @@ CREATE TABLE `tb_ingresso` (
   `ing_valor` varchar(45) DEFAULT NULL,
   `ing_tipo` varchar(45) DEFAULT NULL,
   `fil_id` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Extraindo dados da tabela `tb_ingresso`
@@ -116,7 +109,7 @@ CREATE TABLE `tb_sala` (
   `sal_tipo` varchar(45) DEFAULT NULL,
   `sal_data` varchar(45) DEFAULT NULL,
   `fil_id` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Extraindo dados da tabela `tb_sala`
@@ -135,7 +128,7 @@ CREATE TABLE `tb_vendas` (
   `ven_id` int(11) NOT NULL,
   `cli_id` int(11) DEFAULT NULL,
   `ing_id` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Indexes for dumped tables
@@ -145,7 +138,8 @@ CREATE TABLE `tb_vendas` (
 -- Indexes for table `tb_cliente`
 --
 ALTER TABLE `tb_cliente`
-  ADD PRIMARY KEY (`cli_id`);
+  ADD PRIMARY KEY (`cli_id`),
+  ADD UNIQUE KEY `cli_login` (`cli_login`);
 
 --
 -- Indexes for table `tb_filme`
@@ -183,7 +177,7 @@ ALTER TABLE `tb_vendas`
 -- AUTO_INCREMENT for table `tb_cliente`
 --
 ALTER TABLE `tb_cliente`
-  MODIFY `cli_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `cli_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tb_filme`

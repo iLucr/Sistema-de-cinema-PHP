@@ -1,0 +1,19 @@
+# IDEs e editores
+nbproject/
+.vs/
+.vscode/
+.idea/
+
+# Arquivos do sistema e temporários
+.DS_Store
+Thumbs.db
+~$*
+.sass-cache/
+
+# Configuração local (credenciais do banco)
+config.local.php
+
+# Fotos enviadas pelos usuários (mantém só as imagens padrão)
+perfisUsuarios/*
+!perfisUsuarios/fotonaologado.png
+!perfisUsuarios/usuariosemfoto.jpg
