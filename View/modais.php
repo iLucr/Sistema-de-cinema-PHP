@@ -14,7 +14,7 @@
                      <input type="text" class="form-control" placeholder="Email" name="Email">
                   </div>
                   <div class="form-group">
-                     <input type="text" class="form-control" placeholder="Senha" name="Senha">
+                     <input type="password" class="form-control" placeholder="Senha" name="Senha">
                   </div>
                </div>
                <div class="form-group ">
@@ -35,7 +35,7 @@
       <!-- Modal content-->
       <div class="modal-content">
          <div class="modal-header">
-            <h4 class="modal-title"><?php echo $_SESSION['nome'] ?></h4>
+            <h4 class="modal-title"><?php echo htmlspecialchars($_SESSION["nome"] ?? "", ENT_QUOTES, "UTF-8") ?></h4>
             <button type="button" class="close" data-dismiss="modal">&times;</button>
          </div>
          <div class="modal-body">
@@ -68,7 +68,7 @@
                      <input type="text" class="form-control" placeholder="Email" name="Email">
                   </div>
                   <div class="form-group">
-                     <input type="text" class="form-control" placeholder="Senha" name="Senha">
+                     <input type="password" class="form-control" placeholder="Senha" name="Senha">
                   </div>
                </div>
                <div class="form-group ">

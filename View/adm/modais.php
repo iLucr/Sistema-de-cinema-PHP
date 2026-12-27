@@ -8,13 +8,13 @@
             <button type="button" class="close" data-dismiss="modal">&times;</button>
          </div>
          <div class="modal-body">
-            <form action="../Controller/C_Cli_Login.php" class="appointment-form" method="POST">
+            <form action="../../Controller/C_Cli_Login.php" class="appointment-form" method="POST">
                <div class="d-md-flex">
                   <div class="form-group">
                      <input type="text" class="form-control" placeholder="Email" name="Email">
                   </div>
                   <div class="form-group">
-                     <input type="text" class="form-control" placeholder="Senha" name="Senha">
+                     <input type="password" class="form-control" placeholder="Senha" name="Senha">
                   </div>
                </div>
                <div class="form-group ">
@@ -35,11 +35,11 @@
       <!-- Modal content-->
       <div class="modal-content">
          <div class="modal-header">
-            <h4 class="modal-title"><?php echo $_SESSION['nome'] ?></h4>
+            <h4 class="modal-title"><?php echo htmlspecialchars($_SESSION["nome"] ?? "", ENT_QUOTES, "UTF-8") ?></h4>
             <button type="button" class="close" data-dismiss="modal">&times;</button>
          </div>
          <div class="modal-body">
-            <form action="../Controller/C_Cli_Login.php" class="appointment-form" method="POST">
+            <form action="../../Controller/C_Cli_Login.php" class="appointment-form" method="POST">
                <div class="form-group ">
 							 <input type="submit" name="sair" value="Sair" class="btn btn-white py-3 px-4"><br>
 							 <input type="button"  value="Entar com outra conta" class="btn btn-white py-3 px-4" data-dismiss="modal" data-toggle='modal' data-target='#modallogardenovo'>
@@ -62,13 +62,13 @@
             <button type="button" class="close" data-dismiss="modal">&times;</button>
          </div>
          <div class="modal-body">
-            <form action="../Controller/C_Cli_Login.php" class="appointment-form" method="POST">
+            <form action="../../Controller/C_Cli_Login.php" class="appointment-form" method="POST">
                <div class="d-md-flex">
                   <div class="form-group">
                      <input type="text" class="form-control" placeholder="Email" name="Email">
                   </div>
                   <div class="form-group">
-                     <input type="text" class="form-control" placeholder="Senha" name="Senha">
+                     <input type="password" class="form-control" placeholder="Senha" name="Senha">
                   </div>
                </div>
                <div class="form-group ">

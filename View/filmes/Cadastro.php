@@ -170,7 +170,7 @@
             </div>
             <div class="col-md-6 appointment ftco-animate">
                 <h3 class="mb-3">Filmes</h3>
-                <form action="../Controller/C_Cli_Cadastro.php" enctype="multipart/form-data" class="appointment-form" method="POST">
+                <form action="../../Controller/C_Cli_Cadastro.php" enctype="multipart/form-data" class="appointment-form" method="POST">
                     
                     <div class="d-md-flex">
                         <div class="form-group">
